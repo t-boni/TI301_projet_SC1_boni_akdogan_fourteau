@@ -63,6 +63,7 @@ void growBud(t_arbre *a, t_rameau *b, int n, int saison) {
         }
     }
     b->p_fils = fils;
+    b->nb_fils = n;
     }
 
 void growTree(t_arbre *a, int nbSaisons) {
