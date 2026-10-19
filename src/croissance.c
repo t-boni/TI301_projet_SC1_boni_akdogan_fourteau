@@ -8,7 +8,18 @@
 #include "croissance.h"
 #include "queue.h"
 
-// prototypes des fonctions locales
+int howManyBranches(float p1, float p2)
+{
+    float u = randomReal();
+
+    if (u < p1){
+        return 1;
+    }
+    if (u < p1 + p2){
+        return 2;
+    }
+        return 3;
+}
 
 float clampDirection(float);
 
