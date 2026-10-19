@@ -36,3 +36,15 @@ int canGrow(float probabilite)
 {
     return (randomReal() < probabilite / 100.0);
 }
+
+int howManyBranches(float p1, float p2) {
+    return 0;
+}
+
+void growBud(t_arbre *a, t_rameau *b, int n, int saison) {
+
+}
+
+void growTree(t_arbre *a, int nbSaisons) {
+
+}
