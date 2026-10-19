@@ -66,13 +66,23 @@ void growBud(t_arbre *a, t_rameau *b, int n, int saison) {
     }
 
 void growTree(t_arbre *a, int nbSaisons) {
-t_queue F =createEmptyQueue();
-t_queue G = createEmptyQueue();
+    t_queue F =createEmptyQueue();
+    t_queue G = createEmptyQueue();
     enqueue(&F, a->pied);
     for (int i = 0; i < nbSaisons; i++) {
         while (!isEmptyQueue(F)) {
+            t_rameau *d = dequeue(&F);
             if (randomReal() <= 0.95) {
-
+                int n = howManyBranches(0.7, 0.25);
+                growBud(a,d, n, nbSaisons);
+                for (int i = 0; i < n; i++);
+                enqueue(&G, d->p_fils[i]);
+            }else {
+                enqueue(&G, d);
             }
-
+        }
+        while (!isEmptyQueue(G)) {
+            enqueue(&F, dequeue(&G));
+        }
+    }
 }
