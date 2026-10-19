@@ -8,19 +8,6 @@
 #include "croissance.h"
 #include "queue.h"
 
-int howManyBranches(float p1, float p2)
-{
-    float u = randomReal();
-
-    if (u < p1){
-        return 1;
-    }
-    if (u < p1 + p2){
-        return 2;
-    }
-        return 3;
-}
-
 float clampDirection(float);
 
 // code des fonctions locales
@@ -48,8 +35,17 @@ int canGrow(float probabilite)
     return (randomReal() < probabilite / 100.0);
 }
 
-int howManyBranches(float p1, float p2) {
-    return 0;
+int howManyBranches(float p1, float p2)
+{
+    float u = randomReal();
+
+    if (u < p1){
+        return 1;
+    }
+    if (u < p1 + p2){
+        return 2;
+    }
+    return 3;
 }
 
 void growBud(t_arbre *a, t_rameau *b, int n, int saison) {
