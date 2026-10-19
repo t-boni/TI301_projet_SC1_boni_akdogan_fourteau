@@ -75,8 +75,9 @@ void growTree(t_arbre *a, int nbSaisons) {
             if (randomReal() <= 0.95) {
                 int n = howManyBranches(0.7, 0.25);
                 growBud(a,d, n, nbSaisons);
-                for (int i = 0; i < n; i++);
-                enqueue(&G, d->p_fils[i]);
+                for (int j = 0; j < n; j++) {
+                    enqueue(&G, d->p_fils[j]);
+                }
             }else {
                 enqueue(&G, d);
             }
