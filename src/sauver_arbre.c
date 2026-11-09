@@ -29,7 +29,8 @@ void saveTree(t_arbre a, char *nom_fichier)
             curr=dequeue(&q);
             for (int i=0 ; i<curr->nb_fils; i++) {
                 if (curr->p_fils[i]!=NULL) {
-            fprintf(f, "%d %d %d %.2f %.2f %d %d\n",curr->p_fils[i]->num,curr->saison,curr->num,curr->dir, curr->longueur, curr->gen, curr->etat);
+                    t_rameau *fils = curr->p_fils[i];
+            fprintf(f, "%d %d %d %.2f %.2f %d %d\n",fils->num,fils->saison,curr->num,fils->dir, fils->longueur, fils->gen, fils->etat);
 
                 enqueue(&q, curr->p_fils[i]);
             }
