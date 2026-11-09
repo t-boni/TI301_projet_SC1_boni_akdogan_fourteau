@@ -18,6 +18,23 @@ void saveTree(t_arbre a, char *nom_fichier)
     {
         perror("Impossible de creer le fichier");
         return;
+    } t_queue q = createEmptyQueue();
+    t_rameau*curr=NULL;
+
+    if (a.pied!=NULL) {
+        fprintf(f, "%.2f %.2f\n", a.pied->x, a.pied->y);
+        enqueue(&q,a.pied);
+    }
+        while (!isEmptyQueue(q)) {
+            curr=dequeue(&q);
+            for (int i=0 ; i<curr->nb_fils; i++) {
+                if (curr->p_fils[i]!=NULL) {
+            fprintf(f, "%d %d %d %.2f %.2f %d %d\n",curr->p_fils[i]->num,curr->saison,curr->num,curr->dir, curr->longueur, curr->gen, curr->etat);
+
+                enqueue(&q, curr->p_fils[i]);
+            }
+        }
+
     }
 
     // À ÉCRIRE : le parcours en largeur de l'arbre, qui écrit une ligne par rameau
