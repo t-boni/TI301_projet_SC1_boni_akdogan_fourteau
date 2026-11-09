@@ -11,6 +11,7 @@
 #include "alea.h"
 #include "queue.h"
 #include "croissance.h"
+#include "croissance_step.h"
 
 int main(void)
 {
@@ -66,6 +67,12 @@ int main(void)
     printf("growTree, graine 3, 8 saisons : %d rameaux (arbre_moyen.txt : 38 rameaux)\n", c.nb_rameaux);
     drawSvg(c.pied, "output/etape2_moyen.svg");
     animateSvg(c.pied, "output/etape2_moyen_animation.svg", 0.6);
+
+    t_arbre_step d = createTreeStep(0, 1, 3);
+    for (int i = 0; i < 8; i++) {
+        growTreeStep(&d);
+    }
+    printf("growTreeStep, graine 3, 8 saisons : %d rameaux (arbre_moyen.txt : 38 rameaux)\n", d.arbre.nb_rameaux);
 
     return 0;
 }

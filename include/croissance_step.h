@@ -14,7 +14,7 @@ typedef struct s_arbre_step {
     int saison;           // nombre de saisons déjà écoulées
 } t_arbre_step;
 
-t_arbre_step createTreeStep();
+t_arbre_step createTreeStep(int x, int y, int seed);
 
 void growTreeStep(t_arbre_step * arbre);
 
