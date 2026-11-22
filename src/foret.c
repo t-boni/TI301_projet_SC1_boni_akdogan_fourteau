@@ -3,7 +3,7 @@
 #include <math.h>
 #include "foret.h"
 #include <stdlib.h>
-
+#include "alea.h"
 /* ---------------------------------------------------------------- code fourni */
 
 int columnOf(t_foret *f, float x)
@@ -97,5 +97,27 @@ double getLight(t_foret *f, t_rameau *r)
     int col = columnOf(f, r->x);
 
     return f->lumiere[row][col];
+}
+
+void plantForest(t_foret *f, int seed, int identique)
+{
+    for (int i = 0; i < f->K; i++) {
+        float x = i * f->E + f->E / 2.0f;
+        f->arbres[i] = createForestTree(i, x, 1, seed);
+    }
+    randomInit(seed);
+
+    if (identique == 0) {
+        for (int i = 0; i < f->K; i++) {
+            double alt = randomBetween(0.5, 1.5);
+            t_rameau *pied = f->arbres[i].step.arbre.pied;
+            pied->y = alt;
+            pied->longueur = alt;
+            f->arbres[i].cime = alt;
+        }
+    }
+    for (int i = 0; i < f->K; i++) {
+        addToGrid(f, f->arbres[i].step.arbre.pied);
+    }
 }
 
