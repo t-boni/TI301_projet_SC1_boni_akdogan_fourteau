@@ -2,10 +2,10 @@
 
 #include "arbre_foret.h"
 #include <stdlib.h>
-
 #include "alea.h"
-#include "queue.h"
 #include "croissance_step.h"
+#include "croissance.c"
+#include "croissance_lumiere.h"
 
 int countBranches(t_rameau *r) {
     if (r == NULL) return 0;          // cas de base
@@ -90,8 +90,8 @@ t_arbre_foret createForestTree(int id, float x, float y, int seed)
 void freeForestTree(t_arbre_foret *a)
 {
     if (a == NULL) return;
-    freeBranches(a->step.arbre.racine);
-    a->step.arbre.racine = NULL;
+    freeBranches(a->step.arbre.pied);
+    a->step.arbre.pied = NULL;
     a->step.arbre.nb_rameaux = 0;
     a->nb_bourgeons = 0;
 }
@@ -123,4 +123,34 @@ void growBudInLight(t_arbre_foret *a, t_rameau *b, int n, double lumiere) {
     }
     b->nb_fils = n ;
     a->nb_bourgeons += n-1;
+}
+
+void growSeason(t_arbre_foret *a, double lumiere)
+{
+    t_queue F = createEmptyQueue();   // file temporaire pour les bourgeons de la saison suivante
+    t_rameau *curr;
+
+    // On traite chaque bourgeon de la saison actuelle
+    while (!isEmptyQueue(a->step.bourgeons)) {
+        curr = dequeue(&a->step.bourgeons);
+
+        if (canGrowInLight(lumiere)) {
+            int n = howManyBranchesInLight(lumiere);
+            growBudInLight(a, curr, n, lumiere);
+            for (int i = 0; i < curr->nb_fils; i++) {
+                enqueue(&F, curr->p_fils[i]);           // les nouveaux fils deviennent des bourgeons
+            }
+        }
+        else {
+            enqueue(&F, curr);                          // il n'a pas poussé donc il reste un bourgeon
+        }
+    }
+
+    // On remet tous les bourgeons dans la file de l'arbre :
+    while (!isEmptyQueue(F)) {
+        enqueue(&a->step.bourgeons, dequeue(&F));
+    }
+
+    //On passe à la saison suivante :
+    a->step.saison += 1;
 }
