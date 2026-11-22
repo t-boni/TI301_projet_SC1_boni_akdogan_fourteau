@@ -72,6 +72,26 @@ int main(void)
     freeArrays(&g);
 
     // À ÉCRIRE : deux ou trois autres cas construits à la main, dont un rameau d'altitude supérieure à HMAX
+    t_foret f_test = createForest(1, 10, 8, 0.5, 20000);
+
+    // Cas 1 : altitude >= HMAX (doit aller dans la dernière rangée : 7)
+    t_rameau *r1 = createBranch(2.3f, 12.5f, 0, 1.0f, 1, 1, 1);
+    addToGrid(&f_test, r1);
+    printf("Test y >= HMAX : occupation[7][2] = %d (attendu : 1)\n", f_test.occupation[7][2]);
+
+    // Cas 2 : x négatif (effet Pac-Man -> colonne 9)
+    t_rameau *r2 = createBranch(-0.5f, 3.2f, 0, 1.0f, 1, 1, 2);
+    addToGrid(&f_test, r2);
+    printf("Test x < 0     : occupation[3][9] = %d (attendu : 1)\n", f_test.occupation[3][9]);
+
+    // Cas 3 : deux rameaux dans la même case (doit passer à 2)
+    t_rameau *r3 = createBranch(2.8f, 20.0f, 0, 1.0f, 1, 1, 3);
+    addToGrid(&f_test, r3);
+    printf("Test cumul     : occupation[7][2] = %d (attendu : 2)\n", f_test.occupation[7][2]);
+
+    free(r1);
+    free(r2);
+    free(r3);
     //    (il est compté dans la dernière rangée)
 
     return 0;
