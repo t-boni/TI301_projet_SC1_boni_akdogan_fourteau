@@ -75,4 +75,27 @@ void addToGrid(t_foret *f, t_rameau *r)
             addTreeToGrid(f, r->p_fils[i]);
         }
     }
+}void computeLight(t_foret *f)
+{
+    double facteur = 1.0 - f->A;
+    for (int col = 0; col < f->C; col++)
+    {
+        double lum = 1.0;
+        for (int row = f->HMAX - 1; row >= 0; row--)
+        {
+            f->lumiere[row][col] = lum;
+            for (int k = 0; k < f->occupation[row][col]; k++)
+            {
+                lum *= facteur;
+            }
+        }
+    }
 }
+double getLight(t_foret *f, t_rameau *r)
+{
+    int row = rowOf(f, r->y);
+    int col = columnOf(f, r->x);
+
+    return f->lumiere[row][col];
+}
+
