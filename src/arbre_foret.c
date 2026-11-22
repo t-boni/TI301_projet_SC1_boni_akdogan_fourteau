@@ -1,39 +1,67 @@
 /* arbre_foret.c : partie 2, étapes 1 et 3 — l'arbre de la forêt, ses mesures et sa pousse à la lumière (fichier fourni vide, à compléter) */
 
 #include "arbre_foret.h"
-
+#include <stdlib.h>
 #include "queue.h"
 
 int countBranches(t_rameau *r) {
-    t_queue d = createEmptyQueue();
-    t_rameau * curr;
-    if (r!=NULL) enqueue(&d, r);
-    int i = 1;
-    while (!isEmptyQueue(d)) {
-        curr = dequeue(&d);
-        for (int j = 0; j < curr->nb_fils; j++) {
-            enqueue(&d, curr->nb_fils[j]);
-            i ++;
-        }
-    }
-    return i;
+    if (r == NULL) return 0;          // cas de base
+    int n = 1;                         // le rameau r lui-même
+    for (int j = 0; j < r->nb_fils; j++)
+        n += countBranches(r->p_fils[j]); // + rameaux de chaque sous-arbre
+    return n;
 }
 
 int computeHeight(t_rameau *r) {
-    t_queue d = createEmptyQueue();
-    t_rameau * curr;
-    if (r!=NULL) enqueue(&d, r);
-    int i = r->gen;
-    while (!isEmptyQueue(d)) {
-        curr = dequeue(&d);
-        for (int j = 0; j <curr->nb_fils; j++) {
-            enqueue(&d, curr->nb_fils[j]);
-        }
-        if (curr->gen > i) i = curr->gen;
-        return i;
+    if (r == NULL) return 0;
+    int max = r->gen;
+    for (int j = 0; j < r->nb_fils; j++) {
+        int h = computeHeight(r->p_fils[j]);
+        if (h > max) max = h;
     }
+    return max;
 }
 
-int computeTop(t_rameau *r) {
-    return 0;
+float computeTop(t_rameau *r) {
+    float max = r->y;
+    for (int j = 0; j < r->nb_fils; j++) {
+        float y = computeTop(r->p_fils[j]);
+        if (y > max) max = y;
+    }
+    return max;
+}
+float computeXMin(t_rameau *r)
+{
+    float min = r->x;
+    for (int j = 0; j < r->nb_fils; ++j) {
+        float x = computeXMin(r->p_fils[j]);
+        if (x < min) min = x;
+    }
+    return min;
+}
+
+float computeXMax(t_rameau *r)
+{
+    float max = r->x;
+    for (int j = 0; j < r->nb_fils; ++j) {
+        float x = computeXMax(r->p_fils[j]);
+        if (x > max) max = x;
+    }
+    return max;
+}
+
+int countBuds(t_rameau *r) {
+    if (r == NULL) return 0;
+    int n = (r->etat == BOURGEON) ? 1 : 0;   // le rameau lui-même
+    for (int j = 0; j < r->nb_fils; j++)
+        n += countBuds(r->p_fils[j]);       // + les bourgeons de chaque sous-arbre
+    return n;
+}
+
+void freeBranches(t_rameau *r) {
+    if (r == NULL) return;
+    for (int j = 0; j < r->nb_fils; j++)
+        freeBranches(r->p_fils[j]);   // 1) libérer les fils
+    free(r->p_fils);                  // 2) libérer le tableau des fils
+    free(r);                          // 3) libérer le rameau
 }
