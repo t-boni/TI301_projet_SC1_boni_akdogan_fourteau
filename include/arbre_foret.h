@@ -50,4 +50,4 @@ t_arbre_foret createForestTree(int id, float x, float y, int seed);
 
 #endif //FORET_ARBRE_FORET_H
 
-//test
+
