@@ -2,9 +2,19 @@
 
 #ifndef FORET_FORET_H
 #define FORET_FORET_H
+#include "arbre.h"
+#include "arbre_foret.h"
 
 /* ---------------------------------------------------------------- à compléter : la structure t_foret, ici, avant le code fourni */
-
+typedef struct s_foret {
+    int K, E, C, HMAX;        // nombre d'arbres, écartement, colonnes (C = K x E), rangées
+    double A;                 // part de lumière retenue par une extrémité de rameau
+    int P_max;                // nombre maximal de rameaux d'un arbre
+    t_arbre_foret *arbres;    // tableau dynamique des K arbres
+    int **occupation;         // HMAX x C compteurs d'extrémités de rameaux
+    double **lumiere;         // HMAX x C lumières
+    int saison;               // nombre de saisons déjà écoulées
+} t_foret;
 /* ---------------------------------------------------------------- code fourni (ne compile qu'une fois t_foret écrite) */
 
 /***
@@ -24,5 +34,8 @@ int columnOf(t_foret *f, float x);
 int rowOf(t_foret *f, float y);
 
 /* ---------------------------------------------------------------- à compléter : vos prototypes, à partir d'ici */
+t_foret createForest(int K, int E, int HMAX, double A, int P_max);
+void addToGrid(t_foret *f, t_rameau *r);
+void addTreeToGrid(t_foret *f, t_rameau *r);
 
 #endif //FORET_FORET_H
