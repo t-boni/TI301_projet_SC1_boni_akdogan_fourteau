@@ -3,6 +3,7 @@
 #include "arbre_foret.h"
 #include <stdlib.h>
 #include "queue.h"
+#include "croissance_step.h"
 
 int countBranches(t_rameau *r) {
     if (r == NULL) return 0;          // cas de base
@@ -68,4 +69,27 @@ void freeBranches(t_rameau *r) {
         freeBranches(r->p_fils[j]);   // 1) libérer les fils
     free(r->p_fils);                  // 2) libérer le tableau des fils
     free(r);                          // 3) libérer le rameau
+}
+
+t_arbre_foret createForestTree(int id, float x, float y, int seed)
+{
+    t_arbre_foret a;
+    a.step = createTreeStep(x, y, seed);
+    a.id = id;
+    a.hauteur = 0;
+    a.cime = y;
+    a.xmin = x;
+    a.xmax = x;
+    a.nb_bourgeons = 1;
+    a.tronque = 0;
+    return a;
+}
+
+void freeForestTree(t_arbre_foret *a)
+{
+    if (a == NULL) return;
+    freeBranches(a->step.arbre.racine);
+    a->step.arbre.racine = NULL;
+    a->step.arbre.nb_rameaux = 0;
+    a->nb_bourgeons = 0;
 }
