@@ -5,9 +5,9 @@
    lire un arbre, l'afficher, le dessiner et animer sa pousse */
 
 #include <stdio.h>
-#include "arbre.h"
-#include "arbres_utils.h"
-#include "dessin.h"
+#include "../include/arbre.h"
+#include "../utils/include/arbres_utils.h"
+#include "../utils/include/dessin.h"
 
 int main(void)
 {
