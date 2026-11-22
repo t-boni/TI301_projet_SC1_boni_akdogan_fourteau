@@ -2,6 +2,7 @@
 
 #ifndef FORET_ARBRE_FORET_H
 #define FORET_ARBRE_FORET_H
+#include "croissance_step.h"
 #include "arbre.h"
 
 typedef struct s_arbre_foret {
@@ -21,5 +22,6 @@ float computeXMin(t_rameau *r);
 float computeXMax(t_rameau *r);
 int countBuds(t_rameau *r);
 void freeBranches(t_rameau *r);
+void growBudInLight(t_arbre_foret *a, t_rameau *b, int n, double lumiere);
 
 #endif //FORET_ARBRE_FORET_H

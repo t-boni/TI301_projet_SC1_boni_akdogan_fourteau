@@ -2,6 +2,8 @@
 
 #include "arbre_foret.h"
 #include <stdlib.h>
+
+#include "alea.h"
 #include "queue.h"
 #include "croissance_step.h"
 
@@ -92,4 +94,33 @@ void freeForestTree(t_arbre_foret *a)
     a->step.arbre.racine = NULL;
     a->step.arbre.nb_rameaux = 0;
     a->nb_bourgeons = 0;
+}
+
+void growBudInLight(t_arbre_foret *a, t_rameau *b, int n, double lumiere) {
+    b->p_fils = malloc(n * sizeof(t_rameau *));
+    for (int i = 0; i < n; i++) {
+        float dir, longueur;
+        if (i==0) {
+            dir =b->dir+randomBetween(-10,10);
+        } else {
+            int sens = randomInt(2);
+            double angle = randomBetween(30,60);
+            if (sens == 0) {
+                dir =(b->dir -angle);
+            }else {
+                dir =(b->dir +angle);
+            }
+        }
+        longueur = (0.5 +0.5*lumiere)*randomBetween(0.7,1.3);
+        dir = clampDirection(dir);
+        t_rameau *r = growBranch(&a->step.arbre,b,a->step.saison,dir, longueur);
+        b->p_fils[i] =r ;
+
+        if (r->gen > a->hauteur) a->hauteur = r->gen;
+        if (r->y > a->cime) a->cime = r->y;
+        if (r->x < a->xmin) a->xmin = r->x;
+        if (r->x > a->xmax) a->xmax = r->x;
+    }
+    b->nb_fils = n ;
+    a->nb_bourgeons += n-1;
 }

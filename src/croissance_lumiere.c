@@ -53,3 +53,19 @@ int canGrowInLight(double lumiere)
 }
 
 /* ---------------------------------------------------------------- à compléter : vos fonctions, à partir d'ici */
+int howManyBranchesInLight(double lumiere)
+{
+    if (lumiere >= 0.7) {
+        float p[] = {70.0f, 25.0f, 5.0f};
+        return 1 + drawFromTable(p, 3);
+    }
+    if (lumiere >= 0.4) {
+        float p[] = {85.0f, 15.0f};
+        return 1 + drawFromTable(p, 2);
+    }
+    /* Appelée uniquement après une pousse : L est alors au moins 0,15. */
+    {
+        float p[] = {100.0f};
+        return 1 + drawFromTable(p, 1);
+    }
+}
