@@ -35,6 +35,5 @@ int computeHeight(t_rameau *r) {
 }
 
 int computeTop(t_rameau *r) {
-
     return 0;
 }
