@@ -4,7 +4,8 @@
 #include <stdlib.h>
 #include "alea.h"
 #include "croissance_step.h"
-#include "croissance.c"
+#include "croissance.h"
+float clampDirection(float dir);
 #include "croissance_lumiere.h"
 
 int countBranches(t_rameau *r) {
