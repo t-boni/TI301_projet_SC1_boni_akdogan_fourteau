@@ -158,17 +158,11 @@ void growSeasonInForest(t_foret *f, t_arbre_foret *a)
             enqueue(&F, curr);
         }
     }
-
-    // 3. On remet les bourgeons pour la saison suivante
     while (!isEmptyQueue(F))
     {
         enqueue(&a->step.bourgeons, dequeue(&F));
     }
-
-    // 4. On passe à la saison suivante
     a->step.saison += 1;
-
-    // 5. Si l'arbre a au moins P_max rameaux, on le marque tronqué
     if (countBranches(a->step.arbre.pied) >= f->P_max)
     {
         a->tronque = 1;
