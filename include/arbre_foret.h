@@ -24,5 +24,6 @@ int countBuds(t_rameau *r);
 void freeBranches(t_rameau *r);
 void growBudInLight(t_arbre_foret *a, t_rameau *b, int n, double lumiere);
 void growSeason(t_arbre_foret *a, double lumiere);
+t_arbre_foret createForestTree(int id, float x, float y, int seed);
 
 #endif //FORET_ARBRE_FORET_H
