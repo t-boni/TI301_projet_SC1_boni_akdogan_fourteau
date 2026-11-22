@@ -1,19 +1,6 @@
 /* campagne.c : partie 3, étape 1 — une campagne de simulations : R forêts, mesures écrites dans deux fichiers CSV (fichier fourni vide, à compléter) */
 
 #include "campagne.h"
-
-t_campagne createCampaign(void) {
-    t_campagne a;
-    a.K = 50;
-    a.E = 3;
-    a.A = 0.25;
-    a.S = 120;
-    a.R = 1;
-    a.graine = 1;
-    a.sortie[100] ="output/campagne";
-    return a;
-}
-#include "campagne.h"
 #include "foret.h"
 #include "arbre_foret.h"
 #include <stdio.h>
@@ -55,8 +42,6 @@ int runCampaign(t_campagne c)
         fclose(f_arbres);
         return 0;
     }
-
-    // Lignes de commentaire et d'en-tête
     fprintf(f_arbres, "# K=%d E=%d A=%.3f S=%d R=%d graine=%d identique=%d HMAX=%d P_max=%d\n",
             c.K, c.E, c.A, c.S, c.R, c.graine, c.identique, CAMPAGNE_HMAX, CAMPAGNE_PMAX);
     fprintf(f_arbres, "foret;arbre;rameaux;hauteur;cime;extension;tronque\n");
@@ -69,7 +54,7 @@ int runCampaign(t_campagne c)
 
     for (int r = 0; r < c.R; r++)
     {
-        t_foret f = createForest(c.K, c.E, c.A, CAMPAGNE_HMAX, CAMPAGNE_PMAX);
+        t_foret f = createForest(c.K, c.E, CAMPAGNE_HMAX, c.A, CAMPAGNE_PMAX);
         plantForest(&f, c.graine + r, c.identique);
         simulateForest(&f, c.S);
 

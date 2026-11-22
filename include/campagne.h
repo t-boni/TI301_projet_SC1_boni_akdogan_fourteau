@@ -2,6 +2,9 @@
 
 #ifndef FORET_CAMPAGNE_H
 #define FORET_CAMPAGNE_H
+#define LONGUEUR_NOM 256
+#define CAMPAGNE_HMAX 160
+#define CAMPAGNE_PMAX 20000
 typedef struct s_campagne {
     int K, E, S;                // nombre d'arbres, écartement, nombre de saisons
     double A;                   // part de lumière retenue par une extrémité de rameau
