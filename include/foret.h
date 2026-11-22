@@ -34,14 +34,35 @@ int columnOf(t_foret *f, float x);
 int rowOf(t_foret *f, float y);
 
 /* ---------------------------------------------------------------- à compléter : vos prototypes, à partir d'ici */
+
+/** Crée une forêt de K arbres non plantés, avec ses grilles d'occupation et de lumière. */
 t_foret createForest(int K, int E, int HMAX, double A, int P_max);
+
+/** Incrémente l'occupation de la case où se trouve l'extrémité d'un rameau. */
 void addToGrid(t_foret *f, t_rameau *r);
+
+/** Ajoute à la grille tous les rameaux d'un sous-arbre (récursif). */
 void addTreeToGrid(t_foret *f, t_rameau *r);
 
+/** Calcule la grille de lumière à partir de l'occupation, colonne par colonne de haut en bas. */
 void computeLight(t_foret *f);
+
+/** Renvoie la lumière reçue par un rameau (valeur de la case de son extrémité). */
 double getLight(t_foret *f, t_rameau *r);
+
+/** Plante les K arbres régulièrement espacés et initialise le générateur aléatoire. */
 void plantForest(t_foret *f, int seed, int identique);
+
+/** Fait jouer une saison à un arbre, chaque bourgeon recevant la lumière de sa case. */
+void growSeasonInForest(t_foret *f, t_arbre_foret *a);
+
+/** Fait jouer une saison à toute la forêt : calcul des lumières, puis pousse de chaque arbre. */
 void growForestSeason(t_foret *f);
+
+/** Fait jouer S saisons à la forêt. */
 void simulateForest(t_foret *f, int S);
+
+/** Libère toute la forêt : arbres puis grilles. */
 void freeForest(t_foret *f);
+
 #endif //FORET_FORET_H

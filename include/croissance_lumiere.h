@@ -20,6 +20,7 @@ int drawFromTable(float pourcentages[], int n);
  */
 int canGrowInLight(double lumiere);
 
+/** Tire le nombre de rameaux (1 à 3) d'un bourgeon selon la lumière. */
 int howManyBranchesInLight(double lumiere);
 
 /* ---------------------------------------------------------------- à compléter : vos prototypes, à partir d'ici */

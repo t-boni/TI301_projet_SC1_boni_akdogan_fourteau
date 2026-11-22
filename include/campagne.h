@@ -14,8 +14,10 @@ typedef struct s_campagne {
     char sortie[LONGUEUR_NOM];  // début du nom des deux fichiers de résultats
 } t_campagne;
 
+/** Crée une campagne avec les paramètres par défaut. */
 t_campagne createCampaign(void);
 
+/** Simule R forêts, puis écrit les résultats dans deux fichiers CSV (par arbre et par forêt). */
 int runCampaign(t_campagne c);
 
 #endif //FORET_CAMPAGNE_H
