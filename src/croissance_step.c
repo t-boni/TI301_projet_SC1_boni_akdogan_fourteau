@@ -9,7 +9,7 @@
 
 // code des fonctions exportées
 
-t_arbre_step createTreeStep(int x,int y,int seed) {
+t_arbre_step createTreeStep(float x,float y,int seed) {
     t_arbre_step a;
     a.arbre = createTree(x,y, seed);
     a.bourgeons = createEmptyQueue();

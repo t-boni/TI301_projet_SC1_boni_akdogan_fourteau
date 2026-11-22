@@ -4,6 +4,9 @@
 #include "foret.h"
 #include <stdlib.h>
 #include "alea.h"
+#include "croissance_lumiere.h"
+#include "croissance.h"
+
 /* ---------------------------------------------------------------- code fourni */
 
 int columnOf(t_foret *f, float x)
@@ -119,5 +122,89 @@ void plantForest(t_foret *f, int seed, int identique)
     for (int i = 0; i < f->K; i++) {
         addToGrid(f, f->arbres[i].step.arbre.pied);
     }
+
+
+}
+void growSeasonInForest(t_foret *f, t_arbre_foret *a)
+{
+    if (a->tronque)
+    {
+        a->step.saison += 1;
+        return;
+    }
+
+    t_queue F = createEmptyQueue();
+    t_rameau *curr;
+
+    while (!isEmptyQueue(a->step.bourgeons))
+    {
+        curr = dequeue(&a->step.bourgeons);
+        double L = getLight(f, curr);
+
+        if (canGrowInLight(L))
+        {
+            int n = howManyBranchesInLight(L);
+            growBudInLight(a, curr, n, L);
+
+            for (int i = 0; i < curr->nb_fils; i++)
+            {
+                t_rameau *fils = curr->p_fils[i];
+                enqueue(&F, fils);
+                addToGrid(f, fils);
+            }
+        }
+        else
+        {
+            enqueue(&F, curr);
+        }
+    }
+
+    // 3. On remet les bourgeons pour la saison suivante
+    while (!isEmptyQueue(F))
+    {
+        enqueue(&a->step.bourgeons, dequeue(&F));
+    }
+
+    // 4. On passe à la saison suivante
+    a->step.saison += 1;
+
+    // 5. Si l'arbre a au moins P_max rameaux, on le marque tronqué
+    if (countBranches(a->step.arbre.pied) >= f->P_max)
+    {
+        a->tronque = 1;
+    }
+}
+void growForestSeason(t_foret *f)
+{
+    computeLight(f);
+    for (int i = 0; i < f->K; i++)
+    {
+        growSeasonInForest(f, &f->arbres[i]);
+    }
+}
+
+void simulateForest(t_foret *f, int S)
+{
+    for (int s = 0; s < S; s++)
+    {
+        growForestSeason(f);
+    }
+}
+
+void freeForest(t_foret *f)
+{
+    for (int i = 0; i < f->K; i++)
+    {
+        clearBuds(&f->arbres[i].step);
+        freeBranches(f->arbres[i].step.arbre.pied);
+    }
+    free(f->arbres);
+    for (int row = 0; row < f->HMAX; row++)
+    {
+        free(f->occupation[row]);
+        free(f->lumiere[row]);
+    }
+    free(f->occupation);
+    free(f->lumiere);
 }
 
