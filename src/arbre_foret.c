@@ -52,7 +52,11 @@ float computeXMax(t_rameau *r)
 
 int countBuds(t_rameau *r) {
     if (r == NULL) return 0;
-    int n = (r->etat == BOURGEON) ? 1 : 0;   // le rameau lui-même
+    int n;
+    if (r->etat == BOURGEON)
+        n = 1;
+    else
+        n = 0;
     for (int j = 0; j < r->nb_fils; j++)
         n += countBuds(r->p_fils[j]);       // + les bourgeons de chaque sous-arbre
     return n;
