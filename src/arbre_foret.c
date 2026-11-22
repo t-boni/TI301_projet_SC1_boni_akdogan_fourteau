@@ -155,3 +155,4 @@ void growSeason(t_arbre_foret *a, double lumiere)
     //On passe à la saison suivante :
     a->step.saison += 1;
 }
+//test
