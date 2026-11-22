@@ -299,3 +299,84 @@ void histoToSVG(int effectifs[], int nb_classes, double min, double largeur, con
 }
 
 /* ---------------------------------------------------------------- à compléter : vos fonctions, à partir d'ici */
+
+int *computeHistogram(double v[], int n, int nb_classes, double *p_min, double *p_largeur) {
+    if (v == NULL || n <= 0 || nb_classes <= 0) {
+        return NULL;
+    }
+
+    int *effectifs = calloc((size_t)nb_classes, sizeof(int));
+    if (effectifs == NULL) {
+        return NULL;
+    }
+
+    double min_val = v[0];
+    double max_val = v[0];
+    for (int i = 1; i < n; i++) {
+        if (v[i] < min_val) {
+            min_val = v[i];
+        }
+        if (v[i] > max_val) {
+            max_val = v[i];
+        }
+    }
+
+    double largeur = (max_val - min_val) / (double)nb_classes;
+
+    if (p_min != NULL) {
+        *p_min = min_val;
+    }
+    if (p_largeur != NULL) {
+        *p_largeur = largeur;
+    }
+
+    /* Si toutes les valeurs sont égales, la largeur est nulle : tout dans la première classe */
+    if (largeur == 0.0 || max_val == min_val) {
+        effectifs[0] = n;
+        return effectifs;
+    }
+    for (int i = 0; i < n; i++) {
+        int idx = (v[i] - min_val)/largeur;
+
+        if (idx < 0) {
+            idx = 0;
+        } else if (idx >= nb_classes) {
+            /* Le maximum (ou toute valeur atteignant la borne supérieure) va dans la dernière classe */
+            idx = nb_classes - 1;
+        }
+
+        effectifs[idx]++;
+    }
+
+    return effectifs;
+}
+
+void displayHistogram(int effectifs[], int nb_classes, double min, double largeur) {
+    if (effectifs == NULL || nb_classes <= 0) {
+        return;
+    }
+
+    int max_effectif = 0;
+    for (int i = 0; i < nb_classes; i++) {
+        if (effectifs[i] > max_effectif) {
+            max_effectif = effectifs[i];
+        }
+    }
+
+    for (int i = 0; i < nb_classes; i++) {
+        double borne_inf = min + (double)i * largeur;
+        double borne_sup = min + (double)(i + 1) * largeur;
+
+        int nb_dieses = 0;
+        if (max_effectif > 0) {
+            double ratio = (double)effectifs[i] / (double)max_effectif;
+            nb_dieses = (int)llround(ratio * 50.0);
+        }
+
+        printf("[%8.2f ; %8.2f[ : %4d ", borne_inf, borne_sup, effectifs[i]);
+        for (int j = 0; j < nb_dieses; j++) {
+            printf("#");
+        }
+        printf("\n");
+    }
+}
