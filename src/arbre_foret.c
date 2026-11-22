@@ -9,10 +9,10 @@ float clampDirection(float dir);
 #include "croissance_lumiere.h"
 
 int countBranches(t_rameau *r) {
-    if (r == NULL) return 0;          // cas de base
-    int n = 1;                         // le rameau r lui-même
+    if (r == NULL) return 0;
+    int n = 1;
     for (int j = 0; j < r->nb_fils; j++)
-        n += countBranches(r->p_fils[j]); // + rameaux de chaque sous-arbre
+        n += countBranches(r->p_fils[j]);
     return n;
 }
 
@@ -62,16 +62,16 @@ int countBuds(t_rameau *r) {
     else
         n = 0;
     for (int j = 0; j < r->nb_fils; j++)
-        n += countBuds(r->p_fils[j]);       // + les bourgeons de chaque sous-arbre
+        n += countBuds(r->p_fils[j]);
     return n;
 }
 
 void freeBranches(t_rameau *r) {
     if (r == NULL) return;
     for (int j = 0; j < r->nb_fils; j++)
-        freeBranches(r->p_fils[j]);   // 1) libérer les fils
-    free(r->p_fils);                  // 2) libérer le tableau des fils
-    free(r);                          // 3) libérer le rameau
+        freeBranches(r->p_fils[j]);
+    free(r->p_fils);
+    free(r);
 }
 
 t_arbre_foret createForestTree(int id, float x, float y, int seed)
@@ -128,10 +128,9 @@ void growBudInLight(t_arbre_foret *a, t_rameau *b, int n, double lumiere) {
 
 void growSeason(t_arbre_foret *a, double lumiere)
 {
-    t_queue F = createEmptyQueue();   // file temporaire pour les bourgeons de la saison suivante
+    t_queue F = createEmptyQueue();
     t_rameau *curr;
 
-    // On traite chaque bourgeon de la saison actuelle
     while (!isEmptyQueue(a->step.bourgeons)) {
         curr = dequeue(&a->step.bourgeons);
 
@@ -139,20 +138,17 @@ void growSeason(t_arbre_foret *a, double lumiere)
             int n = howManyBranchesInLight(lumiere);
             growBudInLight(a, curr, n, lumiere);
             for (int i = 0; i < curr->nb_fils; i++) {
-                enqueue(&F, curr->p_fils[i]);           // les nouveaux fils deviennent des bourgeons
+                enqueue(&F, curr->p_fils[i]);
             }
         }
         else {
-            enqueue(&F, curr);                          // il n'a pas poussé donc il reste un bourgeon
+            enqueue(&F, curr);
         }
     }
 
-    // On remet tous les bourgeons dans la file de l'arbre :
     while (!isEmptyQueue(F)) {
         enqueue(&a->step.bourgeons, dequeue(&F));
     }
 
-    //On passe à la saison suivante :
     a->step.saison += 1;
 }
-//test

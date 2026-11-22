@@ -3,3 +3,52 @@
    exemple : p3_etape_3 output/C1_arbres.csv cime 24 output/C1_cime.svg */
 
 #include "statistiques.h"
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(int argc, char *argv[])
+{
+    if (argc < 3) {
+        printf("Mode d'emploi : %s fichier.csv colonne [nb_classes] [fichier.svg]\n", argv[0]);
+        printf("Exemple       : %s output/C1_arbres.csv cime 24 output/C1_cime.svg\n", argv[0]);
+        return 1;
+    }
+    const char *fichier = argv[1];
+    const char *colonne = argv[2];
+
+    int nb_classes = 20;
+    if (argc >= 4) nb_classes = atoi(argv[3]);
+    if (nb_classes <= 0) {
+        printf("Nombre de classes invalide : %s\n", argv[3]);
+        return 1;
+    }
+
+    const char *fichier_svg = "output/histogramme.svg";
+    if (argc >= 5) fichier_svg = argv[4];
+
+    int n = 0;
+    double *v = readColumn(fichier, colonne, &n);
+    if (v == NULL || n == 0) {
+        printf("Impossible de lire la colonne \"%s\" dans %s\n", colonne, fichier);
+        free(v);
+        return 1;
+    }
+
+    displaySummary(v, n);
+
+    double min, largeur;
+    int *effectifs = computeHistogram(v, n, nb_classes, &min, &largeur);
+    if (effectifs == NULL) {
+        printf("Erreur lors du calcul de l'histogramme\n");
+        free(v);
+        return 1;
+    }
+    displayHistogram(effectifs, nb_classes, min, largeur);
+
+    histoToSVG(effectifs, nb_classes, min, largeur, colonne, fichier_svg);
+    printf("Histogramme enregistre dans %s\n", fichier_svg);
+
+    free(effectifs);
+    free(v);
+    return 0;
+}
