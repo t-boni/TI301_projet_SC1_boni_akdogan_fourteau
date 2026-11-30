@@ -84,7 +84,7 @@ add_executable(soutenance
         utils/src/arbres_utils.c utils/include/arbres_utils.h
         utils/src/dessin.c utils/include/dessin.h
         utils/src/alea.c utils/include/alea.h)
-add_executable(tcl_gen src/main_tcl.c src/campagne.c src/foret.c src/arbre.c src/queue.c)
+add_executable(tcl_gen src/main_proba.c src/campagne.c src/foret.c src/arbre.c src/queue.c)
 
 target_include_directories(soutenance PRIVATE include utils/include)
 target_compile_options(soutenance PRIVATE -Wall -Wextra)
